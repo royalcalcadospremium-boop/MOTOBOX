@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TikFinity Live Moderador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-brand">
+      <div class="brand-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="8" fill="#fe2c55"/>
+          <path d="M20 8.5c-1.2 0-2.3-.4-3.1-1.2-.8-.8-1.3-1.9-1.4-3.1h-3v12.9c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5 1.1-2.5 2.5-2.5c.3 0 .5 0 .8.1V11.6c-.3 0-.5-.1-.8-.1C7 11.5 4.5 14 4.5 17.1s2.5 5.6 5.5 5.6 5.5-2.5 5.5-5.6V12c1.2.9 2.7 1.5 4.3 1.5V10c-.6 0-1.1-.2-1.6-.5.8.6 1.8 1 2.8 1V8.5z" fill="white"/>
+        </svg>
+      </div>
+      <div>
+        <h1>TikFinity Live</h1>
+        <span class="brand-sub">Moderador & TTS</span>
+      </div>
+    </div>
+    <div class="header-status">
+      <div class="status-indicator" id="statusIndicator">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Desconectado</span>
+      </div>
+      <div class="header-stats" id="headerStats" style="display:none">
+        <span class="hstat"><span class="hstat-icon">👁</span><span id="hViewers">0</span></span>
+        <span class="hstat"><span class="hstat-icon">❤️</span><span id="hLikes">0</span></span>
+        <span class="hstat"><span class="hstat-icon">💬</span><span id="hComments">0</span></span>
+        <span class="hstat"><span class="hstat-icon">🎁</span><span id="hGifts">0</span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <div class="layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar sidebar-left">
+
+      <!-- Connection Panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Conexão</span>
+        </div>
+        <div class="platform-tabs">
+          <button class="ptab active" data-platform="tiktok">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M12 4c-.7 0-1.3-.3-1.8-.7-.5-.5-.8-1.1-.8-1.8H7.5v7.4c0 .8-.7 1.5-1.5 1.5S4.5 9.7 4.5 8.9 5.2 7.4 6 7.4c.2 0 .3 0 .5.1V5.8c-.2 0-.3 0-.5 0C4 5.8 2.5 7.2 2.5 8.9s1.5 3.1 3.5 3.1 3.5-1.4 3.5-3.1V5.8c.7.5 1.5.8 2.5.8V4.1c-.3 0-.5-.1-.7-.3.5.3 1 .5 1.7.5V4z"/></svg>
+            TikTok
+          </button>
+          <button class="ptab" data-platform="shopee">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a3.5 3.5 0 0 0-3.5 3.5H3L2 14h12l-1-9.5h-1.5A3.5 3.5 0 0 0 8 1zm0 1.5A2 2 0 0 1 10 4.5H6A2 2 0 0 1 8 2.5zm-4.1 3h8.2l.8 7H3.1l.8-7z"/></svg>
+            Shopee
+          </button>
+        </div>
+
+        <!-- TikTok Form -->
+        <div class="platform-content" id="content-tiktok">
+          <div class="input-row">
+            <input class="input" type="text" id="tiktokUsername" placeholder="@seuusuario" autocomplete="off">
+          </div>
+          <button class="btn btn-primary btn-full" id="connectBtn">
+            <span id="connectBtnText">Conectar</span>
+          </button>
+          <p class="hint">Digite o @ do TikTok da live que está ao vivo</p>
+        </div>
+
+        <!-- Shopee Form -->
+        <div class="platform-content hidden" id="content-shopee">
+          <div class="coming-soon">
+            <div class="cs-icon">🚧</div>
+            <p>Shopee Live em breve!</p>
+            <span>Integração em desenvolvimento</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TTS Controls -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">🔊 Voz (TTS)</span>
+          <label class="toggle">
+            <input type="checkbox" id="ttsEnabled">
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+
+        <div class="tts-controls" id="ttsControls">
+          <div class="form-group">
+            <label class="label">Voz</label>
+            <select class="input" id="voiceSelect">
+              <option value="">Carregando vozes...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="label">Velocidade <span class="range-val" id="rateVal">1.0x</span></label>
+            <input type="range" class="slider" id="ttsRate" min="0.5" max="2" step="0.1" value="1">
+          </div>
+
+          <div class="form-group">
+            <label class="label">Tom <span class="range-val" id="pitchVal">1.0</span></label>
+            <input type="range" class="slider" id="ttsPitch" min="0.5" max="2" step="0.1" value="1">
+          </div>
+
+          <div class="form-group">
+            <label class="label">Volume <span class="range-val" id="volumeVal">90%</span></label>
+            <input type="range" class="slider" id="ttsVolume" min="0" max="1" step="0.05" value="0.9">
+          </div>
+
+          <div class="form-group">
+            <label class="label">Formato da fala</label>
+            <input class="input" type="text" id="ttsFormat" value="{nome} disse: {mensagem}" placeholder="{nome} disse: {mensagem}">
+            <span class="hint">Use {nome} e {mensagem}</span>
+          </div>
+
+          <div class="form-group">
+            <label class="label">Ler também</label>
+            <div class="checkbox-list">
+              <label class="checkbox-item"><input type="checkbox" id="readGifts" checked> 🎁 Presentes</label>
+              <label class="checkbox-item"><input type="checkbox" id="readFollows" checked> ➕ Novos seguidores</label>
+              <label class="checkbox-item"><input type="checkbox" id="readShares" checked> 📤 Compartilhamentos</label>
+            </div>
+          </div>
+
+          <div class="tts-btn-row">
+            <button class="btn btn-secondary" id="testTtsBtn">▶ Testar</button>
+            <button class="btn btn-danger" id="stopTtsBtn">⏹ Parar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TTS Queue -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Fila de Fala</span>
+          <span class="badge" id="queueBadge">0</span>
+        </div>
+        <div class="queue-list" id="queueList">
+          <div class="empty-mini">Fila vazia</div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN FEED -->
+    <main class="main">
+      <div class="feed-header">
+        <div class="feed-title">
+          <span>💬 Comentários</span>
+          <span class="badge" id="commentBadge">0</span>
+        </div>
+        <div class="feed-controls">
+          <label class="checkbox-item">
+            <input type="checkbox" id="autoScroll" checked>
+            Auto-scroll
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="showBlocked">
+            Ver bloqueados
+          </label>
+          <button class="btn btn-sm btn-ghost" id="clearFeedBtn">🗑 Limpar</button>
+        </div>
+      </div>
+
+      <div class="comment-feed" id="commentFeed">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">🎵</div>
+          <p>Conecte-se a uma live</p>
+          <span>Os comentários aparecerão aqui em tempo real</span>
+        </div>
+      </div>
+
+      <!-- Notification Toast -->
+      <div class="notification-area" id="notificationArea"></div>
+    </main>
+
+    <!-- RIGHT SIDEBAR - Moderation -->
+    <aside class="sidebar sidebar-right">
+
+      <!-- Moderation Panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">🛡 Moderação</span>
+        </div>
+
+        <!-- Blocked Words -->
+        <div class="mod-section">
+          <h3 class="mod-subtitle">Palavras Bloqueadas</h3>
+          <div class="input-row">
+            <input class="input" type="text" id="newBlockedWord" placeholder="Ex: spam, flood...">
+            <button class="btn btn-icon btn-primary" id="addWordBtn" title="Adicionar">+</button>
+          </div>
+          <div class="tags-container" id="blockedWordsList">
+            <span class="empty-tags">Nenhuma palavra bloqueada</span>
+          </div>
+        </div>
+
+        <!-- Options -->
+        <div class="mod-section">
+          <h3 class="mod-subtitle">Opções</h3>
+          <div class="checkbox-list">
+            <label class="checkbox-item">
+              <input type="checkbox" id="followersOnly">
+              Apenas seguidores
+            </label>
+          </div>
+          <div class="form-group mt-sm">
+            <label class="label">Máx. caracteres por comentário</label>
+            <input class="input" type="number" id="maxLength" value="200" min="20" max="500">
+          </div>
+        </div>
+
+        <!-- Blocked Users -->
+        <div class="mod-section">
+          <h3 class="mod-subtitle">Usuários Bloqueados</h3>
+          <div class="tags-container" id="blockedUsersList">
+            <span class="empty-tags">Nenhum usuário bloqueado</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Events Log -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">📋 Eventos</span>
+          <button class="btn btn-sm btn-ghost" id="clearEventsBtn">Limpar</button>
+        </div>
+        <div class="events-list" id="eventsList">
+          <div class="empty-mini">Nenhum evento ainda</div>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
